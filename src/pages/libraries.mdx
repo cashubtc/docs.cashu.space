@@ -1,37 +1,94 @@
-export const description = 'Cashu development libraries.'
+export const description = 'Libraries for building with Cashu.'
 
 # Libraries
 
-Cashu libraries allow developers to build wallets, mints, and other services that use Cashu.
+Use a library to build a wallet, a mint or a service that accepts ecash. {{ className: 'lead' }}
+
+## Which one should I use?
+
+- **Wallet in TypeScript or JavaScript**: Coco for a complete toolkit, or cashu-ts for more control.
+- **Wallet in another language**: CDK, in Rust or through its bindings.
+- **Mint**: Nutshell in Python, or CDK in Rust. To run one without writing code, see [Run a mint](/mints).
+
+Libraries differ in which [keyset versions](/protocol#blind-signatures) they support. Check this before you choose. Most of these projects are still in development, so test with worthless ecash first.
 
 ## Python
 
-- [Nutshell](https://github.com/cashubtc/nutshell): Python library for using Cashu wallets and mints inside Python applications.
-- [cdk-python](https://github.com/cashubtc/cdk-python): Python bindings for the Cashu Development Kit (CDK).
+<Directory>
+  <Entry name="Nutshell" href="https://github.com/cashubtc/nutshell">
+    Wallet and mint library.
+  </Entry>
+  <Entry name="cdk-python" href="https://github.com/cashubtc/cdk-python">
+    Python bindings for CDK. Releases can lag behind CDK.
+  </Entry>
+</Directory>
 
 ## TypeScript & JavaScript
 
-- [cashu-ts](https://github.com/cashubtc/cashu-ts): TypeScript library for building Cashu wallets.
-- [Coco](https://github.com/cashubtc/coco): Modular, TypeScript-first toolkit for building Cashu wallets and applications.
-- [cashu-crypto-ts](https://github.com/cashubtc/cashu-crypto-ts): TypeScript library implementing the basic cryptographic blinded signature scheme.
+<Directory>
+  <Entry name="cashu-ts" href="https://github.com/cashubtc/cashu-ts">
+    Library for building Cashu wallets.
+  </Entry>
+  <Entry name="Coco" href="https://github.com/cashubtc/coco">
+    Modular toolkit for wallets and applications, built on cashu-ts. It handles storage, mint synchronisation and quotes.
+  </Entry>
+</Directory>
 
 ## Rust
 
-- [cdk](https://github.com/cashubtc/cdk): Cashu Development Kit (CDK) mint and wallet library.
+<Directory>
+  <Entry name="CDK" href="https://github.com/cashubtc/cdk">
+    The Cashu Development Kit, for wallets and mints.
+  </Entry>
+</Directory>
 
 ## Go
 
-- [cdk-go](https://github.com/cashubtc/cdk-go): Go bindings for the Cashu Development Kit (CDK).
+<Directory>
+  <Entry name="cdk-go" href="https://github.com/cashubtc/cdk-go">
+    Go bindings for CDK.
+  </Entry>
+</Directory>
 
 ## Kotlin
 
-- [cdk-kotlin](https://github.com/cashubtc/cdk-kotlin): Kotlin bindings for the Cashu Development Kit (CDK).
+<Directory>
+  <Entry name="cdk-kotlin" href="https://github.com/cashubtc/cdk-kotlin">
+    Kotlin bindings for CDK. The published package is for Android.
+  </Entry>
+</Directory>
 
 ## Swift
 
-- [cdk-swift](https://github.com/cashubtc/cdk-swift): Swift bindings for the Cashu Development Kit (CDK).
-- [CashuSwift](https://github.com/zeugmaster/CashuSwift): Native Swift library for Cashu.
+<Directory>
+  <Entry name="cdk-swift" href="https://github.com/cashubtc/cdk-swift">
+    Swift bindings for CDK.
+  </Entry>
+  <Entry name="CashuSwift" href="https://github.com/zeugmaster/CashuSwift">
+    Native Swift library. Its author says it is not production ready.
+  </Entry>
+</Directory>
+
+## Dart
+
+<Directory>
+  <Entry name="cdk-dart" href="https://github.com/cashubtc/cdk-dart">
+    Dart bindings for CDK.
+  </Entry>
+</Directory>
+
+## C# {{ id: 'csharp' }}
+
+<Directory>
+  <Entry name="DotNut" href="https://github.com/Kukks/DotNut">
+    Native C# library.
+  </Entry>
+</Directory>
 
 ## Java
 
-- [Cashu-JDK](https://github.com/d4rp4t/Cashu-JDK): Minimal, stateless reimplementation of the Cashu protocol in Java.
+<Directory>
+  <Entry name="Cashu-JDK" href="https://github.com/d4rp4t/Cashu-JDK">
+    Minimal, low-level implementation of the protocol.
+  </Entry>
+</Directory>
