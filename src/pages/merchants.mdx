@@ -8,27 +8,23 @@ There are two recommended setups for accepting Cashu ecash as payment.
 
 ## Accept Cashu ecash from trusted mints, then melt occasionally
 
-_You accept Cashu ecash as payment if the token is valid. You do not melt (convert it to LN sats) right away._
+_You accept a token if it is valid, and keep the ecash for now._
 
-Keep in mind:
-- Before accepting a token as payment, validate it by ensuring that
-  - it has the correct amount
-  - it has the correct unit
-  - it is from one of your trusted mints
-- If the received Cashu token is valid, always swap it before treating the transaction as complete.
-- If you use NUT-18 Payment Requests, always specify the trusted mints in the `m` field of the request.
-- Remember to regularly melt your cashu tokens to LN sats, for example when a certain balance is reached or at a set interval.
-- Remember to account for swap and melt fees.
+- Swap every token before you hand over goods. Until you swap it, the sender can still spend it.
+- Check the amount, the unit and the mint. Mints can charge an input fee when you swap, so count what you receive after the swap, not the face value of the token.
+- If you use [payment requests](https://github.com/cashubtc/nuts/blob/main/18.md), list your mints in the `m` field. The list is strict by default: payers must use one of those mints. Set `mp` to `true` only if you also accept other mints.
+- Until you melt, the mint holds your money. Melt when you reach a set balance, or at a set interval.
 
 ## Accept Cashu ecash from any mint and immediately melt
 
-_You accept Cashu ecash from any mint, if the token is valid and you successfully melt it to LN right away._
+_You accept a token from any mint, but only if you can melt it (convert it to Lightning) right away._
 
-Keep in mind:
-- Before accepting a Cashu token as payment, validate it by ensuring that
-  - it has the correct amount (expected LN amount + `fee_reserve`)
-  - it has the correct unit
-  - the token was successfully melted
-- Remember to account for `fee_reserve` when showing the "pay with ecash" price in the UI (price when paying with Cashu = price when paying with LN + `fee_reserve`).
-- Consider that `fee_reserve` may underestimate the LN fees, which can cause the melt to fail. In this case, consider increasing the `fee_reserve`.
-- To reduce or eliminate LN fees, open LN channels with your trusted mints.
+- Ask the mint for a melt quote for your own Lightning invoice. The token must cover the invoice amount, the `fee_reserve` in the quote and the mint's input fee.
+- Treat the payment as complete only when **your own** Lightning wallet or node shows the invoice as paid. Do not rely on the status that the mint reports.
+- The mint sets the `fee_reserve`; you cannot raise it. If the melt fails, request a new quote or use a smaller invoice. If you decline the payment, return the ecash to the customer.
+- Include the `fee_reserve` and the input fee when you show a price for paying with ecash.
+- Send blank outputs with the melt, so that the mint can return any unused reserve ([NUT-08](https://github.com/cashubtc/nuts/blob/main/08.md)). Not every mint supports this.
+- In a payment request, use `sm` to list the payment methods you can melt through. Each can carry a fee, `mf`, which the payer adds unless they pay from a mint in your `m` list.
+- Lightning channels with the mints you use most can reduce routing fees.
+
+The amount in a payment request does not include input fees: the payer's wallet adds them. See [NUT-18](https://github.com/cashubtc/nuts/blob/main/18.md) for payment requests and [NUT-05](https://github.com/cashubtc/nuts/blob/main/05.md) for melting.
