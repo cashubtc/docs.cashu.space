@@ -1,16 +1,41 @@
-export const description = 'An overview of Cashu mints'
+export const description = 'What you need to run a Cashu mint, and the software to run it.'
 
-# Cashu mints
+# Run a mint
 
-## Nutshell
+Running a mint makes you a custodian: people rely on you to redeem their ecash. You need a funded Lightning backend, secure keys and reliable backups. {{ className: 'lead' }}
 
-[Nutshell](https://github.com/cashubtc/nutshell) is the reference mint implementation Python.
+## Choose the software
 
-## mintd
+All of these are still in development. The links open the setup guide of each project.
 
-[mintd](https://github.com/cashubtc/cdk/tree/main/crates/cdk-mintd) is a mint implementation in Rust.
+<Directory>
+  <Entry name="Nutshell" href="https://github.com/cashubtc/nutshell/tree/0.22.1#running-a-mint" platform="Python">
+    A mint and a command-line wallet.
+  </Entry>
+  <Entry name="cdk-mintd" href="https://github.com/cashubtc/cdk/tree/v0.18.9/crates/cdk-mintd" platform="Rust" id="mintd">
+    The mint of the Cashu Development Kit.
+  </Entry>
+  <Entry name="Nutmix" href="https://github.com/lescuer97/nutmix" platform="Go">
+    A mint with its own admin dashboard.
+  </Entry>
+</Directory>
 
-## Nutmix
+## Test without real money
 
-[nutmix](https://github.com/lescuer97/nutmix) is a mint implementation in Go.
+Nutshell and cdk-mintd include a fake Lightning backend, so you can try a mint on your own computer. Ecash from such a mint is worthless. Do not use the fake backend on a mint that takes real payments.
 
+## Before you accept real money
+
+<Warning title="Back up the mint's keys and protect its database">
+  The database records which ecash has been spent. If you restore an old copy, ecash spent since then can be spent again.
+</Warning>
+
+- Back up the keys of the Lightning node or wallet as well. The setup guide for your mint says which keys these are.
+- Put the mint behind a reverse proxy with TLS.
+- Limit request rates. Nutshell does this by default.
+- Set limits for how much people can mint and melt.
+- Publish contact details, so that users can reach you ([NUT-06](https://github.com/cashubtc/nuts/blob/main/06.md)).
+
+## Manage your mint
+
+[Orchard](https://github.com/cashubtc/orchard) is a web application for managing a Nutshell or cdk-mintd mint.
