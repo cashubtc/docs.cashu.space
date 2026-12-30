@@ -1,6 +1,5 @@
 import { Resources } from '@/components/Resources'
 import { Features } from '@/components/Features'
-import { HeroPattern } from '@/components/HeroPattern'
 import { DonateButton } from '@/components/DonateButton'
 import { Code } from '@/components/Code'
 
@@ -14,13 +13,11 @@ export const sections = [
   { title: 'Join us', id: 'join' },
 ]
 
-<HeroPattern />
+# Cashu is Ecash for Bitcoin {{ className: 'text-display' }}
 
-# Cashu is Ecash for Bitcoin {{ className: 'gradientText pb-1 mb-4 font-display text-3xl md:text-5xl tracking-tight max-w-xl' }}
+Cashu is a free and open-source Chaumian ecash protocol built for Bitcoin. Ecash is a digital bearer token that is stored on a user's device, very similar to physical cash. The Cashu protocol allows you to build applications such as wallets or voucher systems. Cashu is designed to be private, secure and scalable. Transactions are instant and nearly free. {{ className: 'lead' }}
 
-Cashu is a free and open-source Chaumian ecash protocol built for Bitcoin. Ecash is a digital bearer token that is stored on a user's device, very similar to physical cash. The Cashu protocol allows you to build applications such as wallets or voucher systems. Cashu is designed to be private, secure and scalable. Transactions are instant and nearly free. {{ className: 'text-lg md:text-xl break-words max-w-xl' }}
-
-<div className="not-prose mb-16 mt-6 flex flex-col gap-3 md:flex-row">
+<div className="not-prose mb-16 mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
   <Button href="/projects" arrow="right" children="Explore" />
   <Button href="/protocol" variant="outline" children="Understand" />
   <Button href="/contribute" variant="outline" children="Support" />
@@ -38,7 +35,7 @@ Cashu is an ecash protocol that is integrated with the Bitcoin protocol. An Ecas
 
 <Features />
 
-# Explore Cashu
+## Explore Cashu {{ id: 'explore-cashu' }}
 
 ### Cryptography
 
@@ -52,7 +49,7 @@ Cashu [NUTs](https://github.com/cashubtc/nuts) (Notation, Usage, and Terminology
 
 There are many apps that implement the Cashu protocol. Apps are available as mobile apps for iOS and Android, progressive web apps (PWA), and command-line tools (CLI).
 
-<div className="not-prose mb-6 mt-6 flex flex-col gap-3 md:flex-row">
+<div className="not-prose mb-6 mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
   <Button href="https://macadamia.cash" children="Macadamia (iOS)" />
   <Button href="https://sovranbitcoin.com" children="Sovran (iOS)" />
   <Button href="https://minibits.cash" children="Minibits (Android)" />
@@ -63,7 +60,7 @@ There are many apps that implement the Cashu protocol. Apps are available as mob
 
 Cashu libraries are available for various programming languages. Click [here](/libraries) to see the full list. Here are some examples.
 
-<div className="not-prose mb-6 mt-6 flex flex-col gap-3 md:flex-row">
+<div className="not-prose mb-6 mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
   <Button href="https://github.com/cashubtc/cashu" children="Python" />
   <Button href="https://github.com/cashubtc/cashu-ts" children="TypeScript" />
   <Button

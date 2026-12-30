@@ -5,36 +5,55 @@ import { Heading } from '@/components/Heading'
 
 export const a = Link
 export { Button } from '@/components/Button'
+export { Card, CardGrid } from '@/components/Card'
 export { CodeGroup, Code as code, Pre as pre } from '@/components/Code'
+export { Directory, Entry } from '@/components/Directory'
 
 export const h2 = function H2(props) {
   return <Heading level={2} {...props} />
 }
 
-function InfoIcon(props) {
+export const h3 = function H3(props) {
+  return <Heading level={3} {...props} />
+}
+
+export function table(props) {
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" {...props}>
-      <circle cx="8" cy="8" r="8" strokeWidth="0" />
-      <path
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        d="M6.75 7.75h1.5v3.5"
-      />
-      <circle cx="8" cy="4" r=".5" fill="none" />
-    </svg>
+    <div
+      role="region"
+      aria-label="Table"
+      tabIndex={0}
+      className="wide mb-8 mt-6 overflow-x-auto"
+    >
+      <table {...props} />
+    </div>
   )
 }
 
-export function Note({ children }) {
+function Callout({ label, className, children }) {
   return (
-    <div className="my-6 flex gap-2.5 rounded-2xl border border-emerald-500/20 bg-emerald-50/50 p-4 leading-6 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/5 dark:text-emerald-200 dark:[--tw-prose-links:theme(colors.white)] dark:[--tw-prose-links-hover:theme(colors.emerald.300)]">
-      <InfoIcon className="mt-1 h-4 w-4 flex-none fill-emerald-500 stroke-white dark:fill-emerald-200/20 dark:stroke-emerald-200" />
-      <div className="[&>:first-child]:mt-0 [&>:last-child]:mb-0">
+    <div role="note" className={clsx('my-6 border p-5', className)}>
+      <p className="m-0 text-sm font-semibold">{label}</p>
+      <div className="mt-1 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
         {children}
       </div>
     </div>
+  )
+}
+
+export function Note({ title = 'Note', children }) {
+  return (
+    <Callout label={title} className="border-hair">
+      {children}
+    </Callout>
+  )
+}
+
+export function Warning({ title = 'Warning', children }) {
+  return (
+    <Callout label={title} className="border-ink">
+      {children}
+    </Callout>
   )
 }
 
@@ -61,29 +80,25 @@ export function Col({ children, sticky = false }) {
 
 export function Properties({ children }) {
   return (
-    <div className="my-6">
-      <ul
-        role="list"
-        className="m-0 max-w-[calc(theme(maxWidth.lg)-theme(spacing.8))] list-none divide-y divide-zinc-900/5 p-0 dark:divide-white/5"
-      >
-        {children}
-      </ul>
-    </div>
+    <ul
+      role="list"
+      className="my-6 list-none divide-y divide-hair border-y border-hair p-0"
+    >
+      {children}
+    </ul>
   )
 }
 
 export function Property({ name, type, children }) {
   return (
-    <li className="m-0 px-0 py-4 first:pt-0 last:pb-0">
+    <li className="m-0 px-0 py-4">
       <dl className="m-0 flex flex-wrap items-center gap-x-3 gap-y-2">
         <dt className="sr-only">Name</dt>
         <dd>
           <code>{name}</code>
         </dd>
         <dt className="sr-only">Type</dt>
-        <dd className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-          {type}
-        </dd>
+        <dd className="font-mono text-xs text-muted">{type}</dd>
         <dt className="sr-only">Description</dt>
         <dd className="w-full flex-none [&>:first-child]:mt-0 [&>:last-child]:mb-0">
           {children}
