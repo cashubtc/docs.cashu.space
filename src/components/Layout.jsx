@@ -26,7 +26,7 @@ export function Layout({ children, sections = [] }) {
           </div>
           <div className="flex min-w-0 flex-auto justify-between gap-12 px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
             <div className="min-w-0 max-w-wide flex-auto">
-              <main id="main-content" tabIndex={-1} className="scroll-mt-20">
+              <main id="main-content" tabIndex={-1}>
                 <Prose as="article">{children}</Prose>
               </main>
               <PageFooter />

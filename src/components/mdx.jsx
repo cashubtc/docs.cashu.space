@@ -3,7 +3,15 @@ import clsx from 'clsx'
 
 import { Heading } from '@/components/Heading'
 
-export const a = Link
+// Keep references such as "NUT-13" on one line.
+export function a({ className, children, ...props }) {
+  let isNut = typeof children === 'string' && /^NUT-\d+$/.test(children)
+  return (
+    <Link className={clsx(isNut && 'whitespace-nowrap', className)} {...props}>
+      {children}
+    </Link>
+  )
+}
 export { Button } from '@/components/Button'
 export { Card, CardGrid } from '@/components/Card'
 export { CodeGroup, Code as code, Pre as pre } from '@/components/Code'
@@ -23,7 +31,7 @@ export function table(props) {
       role="region"
       aria-label="Table"
       tabIndex={0}
-      className="wide mb-8 mt-6 overflow-x-auto"
+      className="wide -mx-1.5 mb-8 mt-6 overflow-x-auto px-1.5"
     >
       <table {...props} />
     </div>
@@ -54,56 +62,5 @@ export function Warning({ title = 'Warning', children }) {
     <Callout label={title} className="border-ink">
       {children}
     </Callout>
-  )
-}
-
-export function Row({ children }) {
-  return (
-    <div className="grid grid-cols-1 items-start gap-x-16 gap-y-10 xl:max-w-none xl:grid-cols-2">
-      {children}
-    </div>
-  )
-}
-
-export function Col({ children, sticky = false }) {
-  return (
-    <div
-      className={clsx(
-        '[&>:first-child]:mt-0 [&>:last-child]:mb-0',
-        sticky && 'xl:sticky xl:top-24'
-      )}
-    >
-      {children}
-    </div>
-  )
-}
-
-export function Properties({ children }) {
-  return (
-    <ul
-      role="list"
-      className="my-6 list-none divide-y divide-hair border-y border-hair p-0"
-    >
-      {children}
-    </ul>
-  )
-}
-
-export function Property({ name, type, children }) {
-  return (
-    <li className="m-0 px-0 py-4">
-      <dl className="m-0 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <dt className="sr-only">Name</dt>
-        <dd>
-          <code>{name}</code>
-        </dd>
-        <dt className="sr-only">Type</dt>
-        <dd className="font-mono text-xs text-muted">{type}</dd>
-        <dt className="sr-only">Description</dt>
-        <dd className="w-full flex-none [&>:first-child]:mt-0 [&>:last-child]:mb-0">
-          {children}
-        </dd>
-      </dl>
-    </li>
   )
 }
