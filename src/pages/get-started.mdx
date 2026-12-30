@@ -1,8 +1,34 @@
 export const description =
-  'This guide will help you understand the basics of Cashu.'
+  'What Cashu is made of, and how to try it without real money.'
 
-# Get Started
+# Get started
 
-This guide will help you understand the basics of Cashu {{ className: 'lead' }}
+Cashu has three parts: mints, wallets and tokens. {{ className: 'lead' }}
 
-_There is nothing here yet. If you would like to add content to this page, please open a PR on [GitHub](https://github.com/cashubtc/cashu.space)._
+- **Mint**: a server that holds bitcoin and issues ecash against it. Anyone can run one.
+- **Wallet**: an app that stores your ecash and talks to the mints you choose. Most wallets work without an account, but some wallets and mints ask you to log in.
+- **Token**: ecash as a piece of text. You can send it in a message or show it as a QR code, and whoever holds it can spend it unless it is locked to a key.
+
+## Try it without real money
+
+Ecash from a test mint is worthless, so mistakes cost nothing.
+
+1. Pick a wallet from [the list](/wallets).
+2. Add the test mint `https://testnut.cashu.space` to it.
+3. Get some test ecash from that mint. Do not pay a test invoice with real bitcoin.
+4. Send some as a token, then receive that token in the same wallet or in a second one.
+
+When you receive a token, your wallet swaps it for new ecash. The old token can no longer be spent.
+
+## Before you use real money
+
+The mint holds the bitcoin, and you rely on its operator to pay you back. Read [Risks and privacy](/risks-and-privacy) first, and keep amounts small.
+
+## Where next
+
+<CardGrid>
+  <Card title="How Cashu works" href="/protocol">The protocol behind the wallets and mints.</Card>
+  <Card title="Accept payments" href="/merchants">Take ecash for goods and services.</Card>
+  <Card title="Libraries" href="/libraries">Add Cashu to your own software.</Card>
+  <Card title="Run a mint" href="/mints">Issue ecash yourself.</Card>
+</CardGrid>

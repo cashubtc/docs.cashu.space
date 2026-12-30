@@ -1,77 +1,35 @@
-import { Resources } from '@/components/Resources'
-import { Features } from '@/components/Features'
-import { DonateButton } from '@/components/DonateButton'
-import { Code } from '@/components/Code'
-
 export const description =
-  'Cashu is a free and open-source Chaumian ecash system built for Bitcoin.'
+  'Documentation for Cashu, an open protocol for ecash on Bitcoin.'
 
-export const sections = [
-  { title: 'What is Cashu?', id: 'what-is-cashu' },
-  { title: 'Apps', id: 'apps' },
-  { title: 'Libraries', id: 'libs' },
-  { title: 'Join us', id: 'join' },
-]
+export const sections = []
 
-# Cashu is Ecash for Bitcoin {{ className: 'text-display' }}
+# Cashu docs. {{ className: 'text-display' }}
 
-Cashu is a free and open-source Chaumian ecash protocol built for Bitcoin. Ecash is a digital bearer token that is stored on a user's device, very similar to physical cash. The Cashu protocol allows you to build applications such as wallets or voucher systems. Cashu is designed to be private, secure and scalable. Transactions are instant and nearly free. {{ className: 'lead' }}
+Cashu is an open protocol for ecash on Bitcoin. Mints issue ecash, wallets hold it, and blind signatures keep a mint from linking the ecash it issues to the ecash later spent. {{ className: 'lead' }}
 
-<div className="not-prose mb-16 mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
-  <Button href="/projects" arrow="right" children="Explore" />
-  <Button href="/protocol" variant="outline" children="Understand" />
-  <Button href="/contribute" variant="outline" children="Support" />
-  {/*
-  <DonateButton
-    href="https://legend.lnbits.com/tipjar/794"
-    variant="secondary"
-  />
-  */}
+<div className="not-prose mb-12 mt-8 flex flex-wrap gap-3">
+  <Button href="/nuts">Read the spec</Button>
+  <Button href="/get-started" variant="secondary">Get started</Button>
 </div>
 
-## What is Cashu? {{ id: 'what-is-cashu' }}
+{/* Anchors of the previous home page, so that old links still land here. */}
 
-Cashu is an ecash protocol that is integrated with the Bitcoin protocol. An Ecash system consists of two parts, the mint and the Ecash wallet. Anyone can run a mint for their application, be it a wallet, a web paywall, paid streaming services, or a voucher and rewards system for a super market. Ecash transactions between users or from the user to a service provider respect the user's privacy. A mint does not store a database of user accounts and their activity which protects users of an Ecash system from leaks their private data to hackers and can provide stronger censorship resistant than classical payment systems.
+<div id="what-is-cashu"><div id="features"><div id="explore-cashu"><div id="apps"><div id="libs"><div id="resources" /></div></div></div></div></div>
 
-<Features />
+<CardGrid>
+  <Card title="Use Cashu" href="/wallets">Choose a wallet to hold, send and receive ecash.</Card>
+  <Card title="Accept payments" href="/merchants">Take ecash for goods and services.</Card>
+  <Card title="Build with Cashu" href="/protocol">Learn how the protocol works, then pick a library.</Card>
+  <Card title="Run a mint" href="/mints">Issue ecash and redeem it for bitcoin.</Card>
+</CardGrid>
 
-## Explore Cashu {{ id: 'explore-cashu' }}
+## Join the discussion {{ id: 'join' }}
 
-### Cryptography
-
-Cashu is an Ecash implementation based on [David Wagner's variant](https://cypherpunks.venona.com/date/1996/03/msg01848.html) of Chaumian blinding.
-
-### Protocol
-
-Cashu [NUTs](https://github.com/cashubtc/nuts) (Notation, Usage, and Terminology) are Cashu's protocol specifications and the developer libraries make it easy to write wallets and mints.
-
-## Apps {{ id: 'apps' }}
-
-There are many apps that implement the Cashu protocol. Apps are available as mobile apps for iOS and Android, progressive web apps (PWA), and command-line tools (CLI).
-
-<div className="not-prose mb-6 mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
-  <Button href="https://macadamia.cash" children="Macadamia (iOS)" />
-  <Button href="https://sovranbitcoin.com" children="Sovran (iOS)" />
-  <Button href="https://minibits.cash" children="Minibits (Android)" />
-  <Button href="https://cashu.me" variant="outline" children="Cashu.me (PWA)" />
-</div>
-
-## Libraries {{ id: 'libs' }}
-
-Cashu libraries are available for various programming languages. Click [here](/libraries) to see the full list. Here are some examples.
-
-<div className="not-prose mb-6 mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
-  <Button href="https://github.com/cashubtc/cashu" children="Python" />
-  <Button href="https://github.com/cashubtc/cashu-ts" children="TypeScript" />
-  <Button
-    href="https://github.com/cashubtc/cdk"
-    variant="outline"
-    children="Rust"
-  />
-</div>
-
-<Resources />
-
-## Join Cashu R&D {{ id: 'join' }}
-
-We have a [Matrix space](https://matrix.to/#/#dev:matrix.cashu.space) and a [Telegram channel](https://t.me/CashuBTC) focussed on Cashu R&D. If you're developer, please join us!
+<Directory>
+  <Entry name="Matrix" href="https://matrix.to/#/#dev:matrix.cashu.space" host="#dev:matrix.cashu.space">
+    Development of the protocol and its software.
+  </Entry>
+  <Entry name="Telegram" href="https://t.me/CashuBTC" host="t.me/CashuBTC">
+    Discussion of Cashu research and development.
+  </Entry>
+</Directory>

@@ -1,24 +1,43 @@
-import { DonateButton } from '@/components/DonateButton'
 import { BTCPay } from '@/components/BTCPay'
 
 export const description =
-  'Learn how you can get involved with Cashu'
+  'Donate to Cashu, improve these docs, or propose a change to the protocol.'
 
+# Contribute and donate
 
-# How you can support Cashu
+Cashu is an open-source project. You can support it with money, writing or code. {{ className: 'lead' }}
 
-Cashu is an open-source project that lives from donors like you. If you would like to support us, please consider donating using the button below to donate via Lightning or on-chain. Donated funds will be used to cover operational costs, open-source bounties, and events.
+## Donate
 
-## Donate on-chain
-To donate via on-chain Bitcoin, please use our BTCPay Server. 
+Donations pay for operating costs, open-source bounties and events.
+
+### Donate on-chain
+
+Pay with on-chain Bitcoin through our BTCPay Server.
 
 <BTCPay />
 
-## Donate with Lightning
+### Donate with Lightning
 
-Click the following link to leave a donation via Lightning. 
-<div>
-  <Button href="https://donate.cashu.space/" target="blank" children="Donate with Lightning" />
-</div>
+Pay with Lightning on our donation page.
 
-Thank you for your support.
+<Button href="https://donate.cashu.space/">Donate with Lightning</Button>
+
+## Improve these docs
+
+Every page has an "Edit this page on GitHub" link at the bottom. For anything larger, work in the [docs repository](https://github.com/cashubtc/docs.cashu.space):
+
+1. Fork and clone it.
+2. Run `npm install`, then `npm run dev`, and open `http://localhost:3000`.
+3. Edit the pages in `src/pages` and open a pull request.
+
+If you found a mistake but have no fix, [open an issue](https://github.com/cashubtc/docs.cashu.space/issues).
+
+## Propose a NUT
+
+The protocol is specified in [NUTs](/nuts). To change one or add a new one, open an issue in the [nuts repository](https://github.com/cashubtc/nuts/issues) first, so that others can comment before you write it all down.
+
+- Call a new document `NUT-XX`. Maintainers assign the number.
+- A change needs at least two approving reviews, and implementations in at least two projects that are ready to merge.
+
+The [contributing guide](https://github.com/cashubtc/nuts/blob/main/CONTRIBUTING.md) has the full process.

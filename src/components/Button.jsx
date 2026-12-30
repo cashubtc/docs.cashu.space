@@ -10,19 +10,9 @@ const secondary = 'border-muted text-ink hover:border-ink hover:bg-chalk'
 const variantStyles = {
   primary: [base, primary],
   secondary: [base, secondary],
-  text: 'text-sm font-medium underline decoration-muted underline-offset-[0.2em] transition-colors hover:decoration-current',
-  // Old names, still used on the home page.
-  filled: [base, primary],
-  outline: [base, secondary],
 }
 
-export function Button({
-  variant = 'primary',
-  className,
-  children,
-  arrow: _arrow, // no longer drawn
-  ...props
-}) {
+export function Button({ variant = 'primary', className, children, ...props }) {
   let Component = props.href ? Link : 'button'
 
   return (
