@@ -26,7 +26,7 @@ const features = [
     href: '#',
     name: 'Bearer token',
     description:
-      'Ecash transactions are instant and final, just like physical cash.',
+      'Whoever holds a token can spend it. A payment is settled once the receiver swaps it at the mint.',
     icon: ChatBubbleIcon,
     pattern: {
       y: 16,
