@@ -1,16 +1,17 @@
-import Image from 'next/image'
-
-export function Logo(props) {
+export function Logo() {
   return (
-    <span className="font-display flex w-full flex-row items-center text-2xl font-bold text-slate-900 dark:text-zinc-100 md:items-baseline md:text-3xl">
-      <Image
-        src="/mstile-150x150.png"
-        className="mr-2 w-10 md:w-10"
-        width="40"
-        height="40"
-        alt="Cashu.space"
+    <span className="flex items-center gap-2.5 whitespace-nowrap text-h3 leading-none tracking-tight">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo.png"
+        alt=""
+        width="21"
+        height="24"
+        className="h-6 w-auto [image-rendering:pixelated]"
       />
-      <span className="my-auto text-lg md:text-xl">docs.cashu.space</span>
+      <span>
+        Cashu <span className="text-muted">Docs</span>
+      </span>
     </span>
   )
 }

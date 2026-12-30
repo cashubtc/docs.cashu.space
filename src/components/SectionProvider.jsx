@@ -7,87 +7,45 @@ import {
 } from 'react'
 import { createStore, useStore } from 'zustand'
 
-import { remToPx } from '@/lib/remToPx'
+// A section is current once its heading is within this many pixels of the top.
+const ACTIVE_OFFSET = 120
 
 function createSectionStore(sections) {
-  return createStore((set) => ({
-    sections,
-    visibleSections: [],
-    setVisibleSections: (visibleSections) =>
-      set((state) =>
-        state.visibleSections.join() === visibleSections.join()
-          ? {}
-          : { visibleSections }
-      ),
-    registerHeading: ({ id, ref, offsetRem }) =>
-      set((state) => {
-        return {
-          sections: state.sections.map((section) => {
-            if (section.id === id) {
-              return {
-                ...section,
-                headingRef: ref,
-                offsetRem,
-              }
-            }
-            return section
-          }),
-        }
-      }),
-  }))
+  return createStore(() => ({ sections, activeSection: null }))
 }
 
-function useVisibleSections(sectionStore) {
-  let setVisibleSections = useStore(sectionStore, (s) => s.setVisibleSections)
+function useActiveSection(sectionStore) {
   let sections = useStore(sectionStore, (s) => s.sections)
 
   useEffect(() => {
-    function checkVisibleSections() {
-      let { innerHeight, scrollY } = window
-      let newVisibleSections = []
+    function update() {
+      let atBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2
+      let limit = atBottom ? window.innerHeight : ACTIVE_OFFSET
+      let activeSection = null
 
-      for (
-        let sectionIndex = 0;
-        sectionIndex < sections.length;
-        sectionIndex++
-      ) {
-        let { id, headingRef, offsetRem } = sections[sectionIndex]
-        let offset = remToPx(offsetRem)
-        let top = headingRef.current.getBoundingClientRect().top + scrollY
-
-        if (sectionIndex === 0 && top - offset > scrollY) {
-          newVisibleSections.push('_top')
-        }
-
-        let nextSection = sections[sectionIndex + 1]
-        let bottom =
-          (nextSection?.headingRef.current.getBoundingClientRect().top ??
-            Infinity) +
-          scrollY -
-          remToPx(nextSection?.offsetRem ?? 0)
-
-        if (
-          (top > scrollY && top < scrollY + innerHeight) ||
-          (bottom > scrollY && bottom < scrollY + innerHeight) ||
-          (top <= scrollY && bottom >= scrollY + innerHeight)
-        ) {
-          newVisibleSections.push(id)
+      for (let { id } of sections) {
+        let heading = document.getElementById(id)
+        if (heading && heading.getBoundingClientRect().top <= limit) {
+          activeSection = id
         }
       }
 
-      setVisibleSections(newVisibleSections)
+      sectionStore.setState({ activeSection })
     }
 
-    let raf = window.requestAnimationFrame(() => checkVisibleSections())
-    window.addEventListener('scroll', checkVisibleSections, { passive: true })
-    window.addEventListener('resize', checkVisibleSections)
+    let raf = window.requestAnimationFrame(update)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
 
     return () => {
       window.cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', checkVisibleSections)
-      window.removeEventListener('resize', checkVisibleSections)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
     }
-  }, [setVisibleSections, sections])
+  }, [sectionStore, sections])
 }
 
 const SectionStoreContext = createContext()
@@ -98,7 +56,7 @@ const useIsomorphicLayoutEffect =
 export function SectionProvider({ sections, children }) {
   let [sectionStore] = useState(() => createSectionStore(sections))
 
-  useVisibleSections(sectionStore)
+  useActiveSection(sectionStore)
 
   useIsomorphicLayoutEffect(() => {
     sectionStore.setState({ sections })

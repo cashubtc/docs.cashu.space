@@ -1,37 +1,40 @@
-import Link from 'next/link'
-import { motion } from 'framer-motion'
-
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
-import { Logo } from '@/components/Logo'
 import { Navigation } from '@/components/Navigation'
+import { PageFooter } from '@/components/PageFooter'
 import { Prose } from '@/components/Prose'
 import { SectionProvider } from '@/components/SectionProvider'
+import { TableOfContents } from '@/components/TableOfContents'
 
 export function Layout({ children, sections = [] }) {
   return (
     <SectionProvider sections={sections}>
-      <div className="lg:ml-72 xl:ml-80">
-        <motion.header
-          layoutScroll
-          className="contents lg:pointer-events-none lg:fixed lg:inset-0 lg:z-40 lg:flex"
-        >
-          <div className="contents lg:pointer-events-auto lg:block lg:w-72 lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:px-6 lg:pt-4 lg:pb-8 lg:dark:border-white/10 xl:w-80">
-            <div className="hidden lg:flex">
-              <Link href="/" aria-label="Home">
-                <Logo className="h-6" />
-              </Link>
-            </div>
-            <Header />
-            <Navigation className="hidden lg:mt-10 lg:block" />
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <Header />
+      <div
+        id="page"
+        className="flex min-h-[calc(100vh-theme(spacing.header))] flex-col"
+      >
+        <div className="mx-auto flex w-full max-w-[96rem] flex-auto">
+          <div className="hidden w-72 flex-none border-r border-hair lg:block">
+            <Navigation
+              aria-label="Documentation"
+              className="sticky top-header max-h-[calc(100vh-theme(spacing.header))] overflow-y-auto px-5 py-8"
+            />
           </div>
-        </motion.header>
-        <div className="relative px-4 pt-14 sm:px-6 lg:px-8">
-          <main className="py-16">
-            <Prose as="article">{children}</Prose>
-          </main>
-          <Footer />
+          <div className="flex min-w-0 flex-auto justify-between gap-12 px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+            <div className="min-w-0 max-w-wide flex-auto">
+              <main id="main-content" tabIndex={-1} className="scroll-mt-20">
+                <Prose as="article">{children}</Prose>
+              </main>
+              <PageFooter />
+            </div>
+            <TableOfContents className="sticky top-28 hidden max-h-[calc(100vh-9rem)] w-56 flex-none self-start overflow-y-auto xl:block" />
+          </div>
         </div>
+        <Footer />
       </div>
     </SectionProvider>
   )

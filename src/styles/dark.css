@@ -1,0 +1,15 @@
+/* Dark values for the tokens in tailwind.css. Components only read tokens, so
+   this file is the whole dark theme. */
+:root.dark {
+  color-scheme: dark;
+
+  --paper: #0a0a0b;
+  --ink: #fafafa;
+  --body: #d4d4d8;
+  --muted: #a1a1aa;
+  --hair: #27272a;
+  --chalk: #18181b;
+  --edge: #fafafa;
+  --pane-edge: #27272a;
+  --veil: rgb(10 10 11 / 0.85);
+}
