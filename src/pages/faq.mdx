@@ -6,122 +6,109 @@ export const description = 'Frequently asked questions'
 
 ### Are there any risks when using Cashu and associated wallets and tools?
 
-Yes. In fact, there are many risks. Make sure to understand them before putting any sats into any Cashu mint/wallet.
-* Cashu protocol, wallets, and tools are still in early development. Funds might be lost forever due to bugs in the software or the protocol.
-* Cashu wallets are ecash wallet interfaces. They are not Lightning wallets, and they do not run a Lightning node. Cashu wallets leverage the Cashu protocol to communicate with Cashu mints to integrate with Lightning. Therefore, the mint is running the Lightning infrastructure and custodies the satoshis for the mint's ecash users. Users must trust the mint to redeem their ecash once they want to swap out to Lightning.
-* Ecash tokens are bearer asset tokens. This means the data that gets stored in the wallet (browser local storage) represents the actual money itself. Should the storage be wiped, funds will be lost.
-* Please take these risks seriously. Don't put any money into Cashu mints/wallets that you're not willing to lose.
+Yes. The mint holds the bitcoin, the software is still in development, and lost ecash can be impossible to recover. Read [Risks and privacy](/risks-and-privacy) before you use real money, and keep only what you can afford to lose.
 
 ### How much privacy does Cashu provide?
-The Cashu protocol offers a blinding mechanism to unlink the creation of an ecash token from its redemption. This gives the mint or anyone else no direct link for parties involved in a transaction. The Cashu protocol also works entirely without accounts. So theoretically it is impossible for a mint operator to determine how many users it has and who they are.
-There are a few things to consider though.
-#### Privacy chokepoints:
-* Swapping in and out of the mint requires Lightning transactions. While sender privacy is pretty good on Lightning, the mint will almost certainly be able to identify a receiver that is getting paid through the mint. This still doesn't deanonymize the sender, but it does give the mint the power to censor certain payments.
-* Larger amounts most likely offer weaker privacy guarantees, due to their token denominations being rare. Cashu uses fixed (power-of-2) token denominations to create a hide-in-the-crowd effect. But the larger a token gets, the more likely it is that fewer and fewer of them exist, and at some point there is no crowd left to hide in. If there is only one token of a specific denomination, it can always be linked back to its creation.
 
-#### Inter-protocol privacy:
-* Cashu does offer decent privacy at the protocol level, but it does not take into consideration network level privacy. mints may try to collect network data such as access time, IP addresses and or other metadata. To achieve better network level privacy users should rely on tools that specialize in that, such as Tor, mixnets, VPNs etc..
-* Cashu transactions happen 'out-of-band', which shifts the responsibility to use secure channels for sending tokens. The most secure channel is to send tokens air-gapped (via QR codes), since it doesn't leave any trace of out-of-band data. If tokens need to be sent over a network, it should always be done over an end-to-end encrypted channel, preferably with self-destructing messages.
+Blind signatures keep the mint from linking the ecash it issues to the ecash later spent. The protocol does not need accounts. Amounts, timing, IP addresses and Lightning invoices can still reveal information.
+
+- **Payments in and out are visible to the mint.** It sees every invoice it issues or pays. On-chain deposits and withdrawals are also visible on the public blockchain.
+- **Large or unusual amounts stand out.** Ecash comes in fixed amounts, typically powers of two. The fewer people who hold a given amount, the easier it is to link.
+- **Ecash spent together is linked.** The mint sees which pieces you swap or melt in one request.
+- **How you send a token matters.** Show it as a QR code in person, or use an end-to-end encrypted channel.
 
 ### How does the Cashu ecash protocol implement privacy?
 
- For an introduction to privacy in the Cashu protocol, see [Hide Your Nuts](http://lconf.gandlaf.com) or [Blinding Custodians with Cashu](https://www.youtube.com/watch?v=UNjVc-WYdgE&t=105s).  
- 
- You can also read the [Cashu NUTs](https://github.com/cashubtc/nuts) (Notation, Usage, Terminology).
+It uses blind signatures. See [How Cashu works](/protocol#blind-signatures) for the scheme, or watch [Blinding Custodians with Cashu](https://www.youtube.com/watch?v=UNjVc-WYdgE&t=105s).
 
 ### Are there user accounts in the Cashu protocol?
 
-No. Cashu doesn't have accounts. In fact, you don't need one. All the tokens are stored client-side, on your device.
+No. The protocol works without them. Some wallets and mints may ask you to log in before you can use them ([NUT-21](https://github.com/cashubtc/nuts/blob/main/21.md)).
 
 ### Can the mint see my IP address when I use wallets?
 
- If you are not using a VPN/Tor/mixnet, etc, then the Mint could see your IP address.
+Yes, unless you hide it with a tool such as Tor or a VPN.
 
 ### Are mints able to track ecash wallets by storing the payment_hash when a user receives a Lightning payment?
 
- No, the mint does not know the Cashu ecash secret or unblinded signature (see [NUT-00](https://github.com/cashubtc/nuts/blob/main/00.md)). Therefore, there is no linkability between a Lightning invoice and Cashu ecash.  
-
+Not through the ecash itself. The mint never sees the secret when it signs ([NUT-00](https://github.com/cashubtc/nuts/blob/main/00.md)), so it cannot tell which ecash came from which invoice. It does know the invoice, and it can compare amounts and timing.
 
 ## Mints
 
-**CAUTION:** Choose mints where you trust or know and trust the operator.  Use small amounts or immediately redeem tokens or swap tokens to your own mint or a trusted mint.
+Use a mint whose operator you have reason to trust, and keep amounts small.
 
 ### What is a mint?
 
-Mints are Lightning node runners that have decided to let you use their Lightning infrastructure to offer you a service. They will act as a custodian for your satoshis on the Lightning network, while they issue ecash to you, the user. You can think of it as in free banking, where the bank issues their own banknotes that are backed by gold.
-
+A mint is a server that holds bitcoin and issues ecash against it. Anyone can run one. The operator is a custodian: you rely on them to redeem your ecash.
 
 ### Why can't I receive tokens from one mint into another mint?
 
-Each mint has their own tokens. Therefore, you cannot receive tokens from one mint into another mint.  
-You can, however, use the tokens from one mint and swap them over Lightning for tokens from another mint.
-To transfer tokens from one mint to another, use the Multimint Swap functionality. 
+Each mint signs its own ecash with its own keys, and only that mint will redeem it. To move funds, swap them to another mint over Lightning.
 
 ### How do I send (swap) tokens from one mint to another?
 
+Your wallet melts ecash at the first mint to pay a Lightning invoice from the second. Many wallets have a function for this. In Cashu.me it is called Swap. Both mints' fees and a Lightning fee can apply, so you cannot always move your whole balance.
 
-### Is there a list of mints?  Which mint should I run?
-Cashu is in early development; only use it with small amounts. 
+### Is there a list of mints? Which mint should I use?
 
-You can see a list of some public mints on [Cashumints.space](https://cashumints.space) or [Bitcoin Mints](https://bitcoinmints.com/).
+[Cashumints.space](https://cashumints.space) and [Bitcoin Mints](https://bitcoinmints.com/) list public mints. Being on a list does not mean that anyone has vetted the mint. See [Choosing a mint](/risks-and-privacy#choosing-a-mint).
 
 ### Are there any test mints?
 
-Yes, you can use:
-* [https://testnut.cashu.space](https://testnut.cashu.space) - a testnut mint with fees with unbacked fake ecash for testing
+[testnut.cashu.space](https://testnut.cashu.space) is a public test mint. Its ecash is worthless, so do not pay it with real bitcoin.
 
 ### Can I send and receive tokens to/from the same mint?
 
-Yes, this is a common first test use case.  Also, sometimes you might send a token that is not received or redeemed, and you might want to copy the token and receive it back to yourself.
+Yes. You can also receive your own token back, as long as nobody else has claimed it.
 
 ### How can I run my own mint?
 
-There are several ways to run a mint, depending on your needs-see the list of Mint implementations at [Awesome-Cashu](https://github.com/cashubtc/awesome-cashu).
+See [Run a mint](/mints).
 
 ## Wallets
 
-**CAUTION:** Do not open the same wallet in multiple browser tabs.
+Do not open the same web wallet in more than one browser tab.
 
 ### What is a token?
-A "token" (also known as "ecash" or in slang "a nut") is a piece of data that consists of a blindly signed secret. It was signed by the mint with the private key for a specific amount. Therefore, a token is an IOU representation of satoshis that are custodied at the mint.
+
+A token is a piece of data that contains secrets signed by a mint. Each token is worth a set amount in a unit such as satoshis. Whoever holds it can spend it, unless it is locked to a key.
 
 ### What is an ecash wallet?
-An ecash wallet is a special type of wallet. Ecash wallets are always custodial, since the ecash itself has no value. Cashu ecash represents satoshis, but the keys that control the actual satoshis on-chain are at the mint. 
-Ecash wallets come with some additional features over traditional custodial wallets, such as:
 
-* No accounts: Since ecash is a bearer asset, Cashu doesn't require accounts and balances to keep track of users' funds.
+An ecash wallet stores and spends ecash. It is custodial: the wallet holds your ecash, but the mint holds the bitcoin behind it.
 
-* Enhanced privacy: Due to the fact that there are no accounts, plus the blinding mechanism for creating ecash, users inside a mint cannot be distinguished from one another.
+- **Usually no account.** In most wallets, the ecash on your device is the balance.
+- **Private.** The mint cannot link the ecash it signs to the ecash you spend.
+- **Works without Lightning between users.** You can send ecash directly to another person as text or a QR code.
 
-* Send/receive at ecash layer: Funds are sent at the ecash layer, without touching the Lightning network. This allows for out-of-band or air-gapped value transfers.
+Most wallets keep your ecash on your device. Check your wallet, as some also store encrypted data on a server.
 
-* Stores all data locally: No data has to be stored on any servers.
+### I have had pending tokens for quite some time, how do I resolve this?
 
-
-###  I have had pending tokens for quite some time, how do I resolve this?
-
- You can receive the tokens back to your own wallet. Check the transaction history in your wallet and locate the token to receive back into your wallet.
+A token stays pending until the receiver claims it. Find it in your wallet's history and receive it back into your own wallet. If the receiver has already claimed it, you cannot take it back. Many wallets can ask the mint whether a token was spent.
 
 ### Do generated Lightning invoices expire?
 
- This varies depending on the mint. 
-
+The mint sets the expiry. Do not pay an expired invoice. If you paid in time, you can still claim the ecash later: the expiry limits the payment, not when the ecash is issued ([NUT-04](https://github.com/cashubtc/nuts/blob/main/04.md)).
 
 ## Wallet Seeds
 
-**CAUTION** Your seed can only restore ecash minted or received after the seed is generated.
+Your seed can only restore ecash minted or received after the seed was generated.
 
 ###  How do I restore?
 
 You can restore from any wallet that supports restoring from seed. Derivation and restores are standardized.  See [NUT-13](https://github.com/cashubtc/nuts/blob/main/13.md). 
 
-You need to save and connect to the mints you want to restore.  Currently, there is no "discovery" mechanism to let a wallet know which mints are supposed to be restored.
-
+You also need the list of mints you used. [Back up and restore](/wallets#back-up-and-restore) explains what to save and what a seed cannot recover.
 
 ## Payment Requests
+
+### What is a payment request?
+
+A payment request tells the payer's wallet the amount, the unit, the accepted mints and where to send the ecash ([NUT-18](https://github.com/cashubtc/nuts/blob/main/18.md)). It starts with `creqA`, or with `creqb1` in the shorter format made for QR codes ([NUT-26](https://github.com/cashubtc/nuts/blob/main/26.md)).
+
+Websites and APIs can also ask for payment with an HTTP 402 response and an `X-Cashu` header ([NUT-24](https://github.com/cashubtc/nuts/blob/main/24.md)).
+
 ### How do I make a payment request?
-In Cashu.me, to create payment requests, first enable: Settings -> Payment requests. (Optionally, you can also enable Claim automatically).
 
-In Cashu.me, you can then press Receive -> Ecash -> Request to access the Payment Request.
-
-
+In Cashu.me, press Receive, then Ecash, then Request. If Request is missing, turn on payment requests in the settings.

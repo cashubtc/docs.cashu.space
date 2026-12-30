@@ -1,39 +1,69 @@
-export const description = 'A collection of Cashu wallets.'
+export const description = 'Cashu wallets, and how to choose, back up and restore one.'
 
-# Cashu wallets
+# Choose a wallet
 
-## Agicash
+A Cashu wallet stores your ecash and talks to the mints you choose. This list is not complete, and being listed is not an endorsement. {{ className: 'lead' }}
 
-[Agicash](https://github.com/MakePrisms/agicash) is a wallet designed for fast, easy onboarding and use.
+## Mobile
 
-## Cashu.me
+<Directory>
+  <Entry name="Cashu.me" href="https://github.com/cashubtc/wallet" platform="Android, iOS (build it yourself)">
+    A native wallet. Download the Android app from the releases page. For iOS, build it with Xcode.
+  </Entry>
+  <Entry name="Macadamia" href="https://github.com/zeugmaster/macadamia" platform="iOS">
+    A native iOS wallet written in Swift.
+  </Entry>
+  <Entry name="Minibits" href="https://github.com/minibits-cash/minibits_wallet" platform="Android, iOS">
+    A mobile wallet with a focus on performance and usability.
+  </Entry>
+  <Entry name="Sovran" href="https://github.com/SovranBitcoin/Sovran" platform="Android, iOS">
+    A mobile wallet with contactless (NFC) payments and Nostr contacts.
+  </Entry>
+</Directory>
 
-[Cashu.me](https://cashu.me) is a native wallet for iPhone and Android.
+## Web
 
-## Cashu.me (PWA)
+<Directory>
+  <Entry name="Agicash" href="https://github.com/MakePrisms/agicash" platform="Web">
+    A wallet with a focus on easy onboarding. It uses hosted services to manage keys and store encrypted data.
+  </Entry>
+  <Entry name="Cashu.me (PWA)" href="https://cashu.me" platform="Web">
+    Runs in your browser, and you can install it as an app. Its [source code](https://github.com/cashubtc/cashu.me) is open, and you can host it yourself.
+  </Entry>
+</Directory>
 
-[Cashu.me (PWA)](https://github.com/cashubtc/cashu.me) is a progressive web app (PWA) wallet for Cashu.
+## Command line
 
-## Minibits
+<Directory>
+  <Entry name="cdk-cli" href="https://github.com/cashubtc/cdk/tree/v0.18.9/crates/cdk-cli" platform="Rust" id="cdk-wallet">
+    The command-line wallet of the Cashu Development Kit.
+  </Entry>
+  <Entry name="Nutshell" href="https://github.com/cashubtc/nutshell" platform="Python">
+    A wallet, a mint and a Python library. It was the [first](https://twitter.com/callebtc/status/1569986110272540674) Cashu wallet and mint. The wallet can use several mints and has built-in Tor support.
+  </Entry>
+</Directory>
 
-[Minibits](https://github.com/minibits-cash/minibits_wallet) is a mobile Cashu wallet with a focus on performance and usability.
+## Are wallets compatible?
 
-## Macadamia
+Wallets follow the same specification, so you can send a token from one wallet and receive it in another. Optional features differ, such as payment requests, restore and on-chain payments. The specification keeps a [table of supported features](https://github.com/cashubtc/nuts#optional).
 
-[Macadamia](https://github.com/zeugmaster/macadamia) is a Cashu wallet for iOS written in Swift.
+## Back up and restore
 
-## Sovran
+A seed phrase can restore your ecash in another wallet that supports restore ([NUT-13](https://github.com/cashubtc/nuts/blob/main/13.md)).
 
-[Sovran](https://github.com/SovranBitcoin/Sovran) is a Cashu wallet for iOS.
+<Warning title="Save your seed phrase and the list of mints you use">
+  A seed phrase alone does not tell a wallet which mints to ask.
+</Warning>
+
+Some wallets can back up your mint list to Nostr, encrypted with a key derived from your seed ([NUT-27](https://github.com/cashubtc/nuts/blob/main/27.md)). Otherwise, write the list down.
+
+A restore has limits:
+
+- Each mint must be online and support restore ([NUT-09](https://github.com/cashubtc/nuts/blob/main/09.md)).
+- It does not protect you from a mint that shuts down or loses its funds.
+- It may not recover ecash locked with special spending conditions, which needs its own backup.
+- It cannot recover ecash you received before the seed was generated.
 
 ## Nutstash
 
 Nutstash is no longer listed. Its [author](https://github.com/gandlafbtc/nutstash-wallet) describes it as unmaintained and recommends using a different wallet. If you still have ecash in Nutstash, send it to another wallet.
-
-## cdk-wallet
-
-[cdk-wallet](https://github.com/cashubtc/cdk) is a CLI wallet written in Rust.
-
-## Nutshell
-
-[Nutshell](https://github.com/cashubtc/nutshell) is a CLI wallet available through PyPI. It is the [first](https://twitter.com/callebtc/status/1569986110272540674) Cashu wallet and mint. Both the mint and the wallet can be used as standalone software or included into other applications as a library. It has full Bitcoin Lightning integration, PostgreSQL and SQLite database support, built-in Tor, supports multiple mints, can send and receive tokens on Nostr, and supports tokens with complex spending conditions.
