@@ -1,0 +1,43 @@
+export const description =
+  'What can go wrong when you use Cashu, and what a mint can see.'
+
+# Risks and privacy
+
+Read this before you use Cashu with real money. {{ className: 'lead' }}
+
+## The mint holds the bitcoin
+
+<Warning title="Ecash is a claim on the mint that issued it, not a deposit.">
+  If the mint shuts down, is hacked or refuses to pay, your ecash may be worth nothing. Nothing in the protocol can force it to pay.
+</Warning>
+
+## The software is young
+
+Wallets, mints and the protocol are still in development, and bugs can lose funds. Keep only what you can afford to lose.
+
+## Whoever holds a token can spend it
+
+Treat a token like cash, unless it is locked to a key. Send it over an end-to-end encrypted channel.
+
+A payment is settled once the receiver has swapped the token at the mint. Until then, the sender still holds a copy and can spend it.
+
+## Losing your device
+
+Most wallets keep your ecash on your device. A seed phrase can restore it only if your wallet and the mint support restore, the mint is online, and you know which mints you used. See [Wallet seeds](/faq#wallet-seeds).
+
+{/* The content branch changes this link to /wallets#back-up-and-restore once that section exists. */}
+
+## What a mint can see
+
+Blind signatures keep the mint from linking the ecash it issues to the ecash later spent. The mint still sees:
+
+- amounts and timing
+- the invoices and addresses it handles
+- your IP address, unless you hide it with a tool such as Tor or a VPN
+- your login, if it asks for one
+
+These can be enough to connect payments. Unusual amounts stand out more.
+
+## Choosing a mint
+
+Use a mint whose operator you have reason to trust. Check its fees, limits and contact details. Being on a public list does not mean that anyone has vetted it.
