@@ -22,7 +22,7 @@ _You accept a token from any mint, but only if you can melt it (convert it to Li
 - Ask the mint for a melt quote for your own Lightning invoice. The token must cover the invoice amount, the `fee_reserve` in the quote and the mint's input fee.
 - Treat the payment as complete only when **your own** Lightning wallet or node shows the invoice as paid. Do not rely on the status that the mint reports.
 - The mint sets the `fee_reserve`; you cannot raise it. If the melt fails, request a new quote or use a smaller invoice. If you decline the payment, return the ecash to the customer.
-- Include the `fee_reserve` and the input fee when you show a price for paying with ecash.
+- If you take tokens without a payment request, include the `fee_reserve` and the input fee in the price. In a payment request, leave out the input fee, because the payer's wallet adds it, and put the cost of melting in `mf`.
 - Send blank outputs with the melt, so that the mint can return any unused reserve ([NUT-08](https://github.com/cashubtc/nuts/blob/main/08.md)). Not every mint supports this.
 - In a payment request, use `sm` to list the payment methods you can melt through. Each can carry a fee, `mf`, which the payer adds unless they pay from a mint in your `m` list.
 - Lightning channels with the mints you use most can reduce routing fees.
