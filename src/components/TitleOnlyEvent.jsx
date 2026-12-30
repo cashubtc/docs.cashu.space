@@ -1,5 +1,5 @@
 // TitleOnlyEvent.js
-import React from 'react';
+import React from 'react'
 
 const TitleOnlyEvent = ({ event }) => {
   return (
@@ -9,8 +9,7 @@ const TitleOnlyEvent = ({ event }) => {
     >
       {event.title}
     </span>
-  );
-};
+  )
+}
 
-export default TitleOnlyEvent;
-
+export default TitleOnlyEvent

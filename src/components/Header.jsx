@@ -1,77 +1,64 @@
-import { forwardRef } from 'react'
 import Link from 'next/link'
-import clsx from 'clsx'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { DonateButton } from './DonateButton'
-import { Logo } from '@/components/Logo'
-import {
-  MobileNavigation,
-  useIsInsideMobileNavigation,
-} from '@/components/MobileNavigation'
-import { useMobileNavigationStore } from '@/components/MobileNavigation'
-import { ModeToggle } from '@/components/ModeToggle'
-import { MobileSearch, Search } from '@/components/Search'
+import { useRouter } from 'next/router'
 
-function TopLevelNavItem({ href, children }) {
+import { GitHubIcon } from '@/components/icons/SocialIcons'
+import { Logo } from '@/components/Logo'
+import { MobileMenu, MobileMenuButton } from '@/components/MobileMenu'
+import { Search } from '@/components/Search'
+import { siteLinks } from '@/lib/navigation'
+
+function SiteLink({ href, children }) {
+  let { pathname } = useRouter()
+
   return (
     <li>
       <Link
         href={href}
-        className="text-sm leading-5 text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+        aria-current={href === pathname ? 'page' : undefined}
+        className="relative block whitespace-nowrap px-2.5 py-[5px] text-[0.9375rem] font-medium leading-tight text-white/[.66]"
       >
         {children}
+        <span className="nav-plate" aria-hidden="true">
+          {children}
+        </span>
       </Link>
     </li>
   )
 }
 
-export const Header = forwardRef(function Header({ className }, ref) {
-  let { isOpen: mobileNavIsOpen } = useMobileNavigationStore()
-  let isInsideMobileNavigation = useIsInsideMobileNavigation()
-
-  let { scrollY } = useScroll()
-  let bgOpacityLight = useTransform(scrollY, [0, 72], [0.5, 0.9])
-  let bgOpacityDark = useTransform(scrollY, [0, 72], [0.2, 0.8])
-
+export function Header() {
   return (
-    <motion.div
-      ref={ref}
-      className={clsx(
-        className,
-        'fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between gap-12 px-4 transition sm:px-6 lg:left-72 lg:z-30 lg:px-8 xl:left-80',
-        !isInsideMobileNavigation &&
-          'backdrop-blur-sm dark:backdrop-blur lg:left-72 xl:left-80',
-        isInsideMobileNavigation
-          ? 'bg-white dark:bg-zinc-900'
-          : 'bg-white/[var(--bg-opacity-light)] dark:bg-zinc-900/[var(--bg-opacity-dark)]'
-      )}
-      style={{
-        '--bg-opacity-light': bgOpacityLight,
-        '--bg-opacity-dark': bgOpacityDark,
-      }}
-    >
-      <div
-        className={clsx(
-          'absolute inset-x-0 top-full h-px transition',
-          (isInsideMobileNavigation || !mobileNavIsOpen) &&
-            'bg-zinc-900/7.5 dark:bg-white/7.5'
-        )}
-      />
-      <Search />
-      <div className="flex items-center gap-5 lg:hidden">
-        <MobileNavigation />
-        <Link href="/" aria-label="Home">
-          <Logo className="h-6" />
+    <header className="sticky top-0 z-50 bg-plate">
+      <div className="flex h-header items-stretch">
+        <Link
+          href="/"
+          aria-label="Cashu Docs home"
+          className="focus-inset flex flex-none items-center bg-paper px-4 text-ink sm:px-5"
+        >
+          <Logo />
         </Link>
-      </div>
-      <div className="flex items-center gap-5">
-        <div className="hidden md:block md:h-5 md:w-px md:bg-zinc-900/10 md:dark:bg-white/15" />
-        <div className="flex items-center gap-4">
-          <MobileSearch />
-          <DonateButton className="hidden md:flex" />
-          <ModeToggle />
+        <div className="on-plate flex min-w-0 flex-auto items-center justify-end gap-1 pl-4 pr-2 text-ink lg:gap-3 lg:pr-4">
+          <Search />
+          <nav aria-label="cashu.space" className="hidden lg:block">
+            <ul role="list" className="flex items-center gap-1">
+              {siteLinks.map((link) => (
+                <SiteLink key={link.title} href={link.href}>
+                  {link.title}
+                </SiteLink>
+              ))}
+            </ul>
+          </nav>
+          <a
+            href="https://github.com/cashubtc"
+            aria-label="Cashu on GitHub"
+            className="focus-inset hidden h-10 w-10 flex-none items-center justify-center text-muted transition-colors hover:bg-chalk hover:text-ink lg:flex"
+          >
+            <GitHubIcon className="h-[18px] w-[18px]" />
+          </a>
+          <MobileMenuButton />
         </div>
       </div>
-    </motion.div>
+      <MobileMenu />
+    </header>
   )
-})
+}

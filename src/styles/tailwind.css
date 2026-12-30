@@ -1,59 +1,229 @@
+/* Design tokens. Values match cashu.space; see src/app/globals.css in
+   github.com/cashubtc/cashu.space-website. */
 :root {
-  --shiki-color-text: theme('colors.white');
-  --shiki-token-constant: theme('colors.emerald.300');
-  --shiki-token-string: theme('colors.emerald.300');
-  --shiki-token-comment: theme('colors.zinc.500');
-  --shiki-token-keyword: theme('colors.sky.300');
-  --shiki-token-parameter: theme('colors.pink.300');
-  --shiki-token-function: theme('colors.violet.300');
-  --shiki-token-string-expression: theme('colors.emerald.300');
-  --shiki-token-punctuation: theme('colors.zinc.200');
+  color-scheme: light;
+
+  --paper: #ffffff;
+  --ink: #18181b;
+  --body: #3f3f46;
+  --muted: #71717a; /* on paper only: too light for text on chalk */
+  --hair: #e4e4e7;
+  --chalk: #f4f4f5;
+  --edge: #000000;
+  --veil: rgb(255 255 255 / 0.85);
+
+  /* Header, menu, code and footer are dark in every theme. */
+  --plate: #18181b;
+  --plate-strip: #27272a;
+  --pane-edge: #000000;
+
+  --fast: 150ms;
+  --base: 220ms;
+  --wipe: 460ms;
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --shiki-color-text: #f4f4f5;
+  --shiki-token-constant: #d4d4d8;
+  --shiki-token-string: #d4d4d8;
+  --shiki-token-comment: #a1a1aa;
+  --shiki-token-keyword: #ffffff;
+  --shiki-token-parameter: #f4f4f5;
+  --shiki-token-function: #ffffff;
+  --shiki-token-string-expression: #d4d4d8;
+  --shiki-token-punctuation: #a1a1aa;
+}
+
+/* Re-points the tokens for anything that sits on a dark surface. */
+.on-plate {
+  color-scheme: dark;
+
+  --paper: #18181b;
+  --ink: #ffffff;
+  --body: #d4d4d8;
+  --muted: #a1a1aa;
+  --hair: #3f3f46;
+  --chalk: #27272a;
+  --edge: #ffffff;
 }
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.gradientText {
-  @apply bg-gradient-to-r from-violet-500 via-indigo-700 to-purple-500 bg-clip-text tracking-tight text-transparent dark:from-violet-300 dark:via-indigo-500 dark:to-purple-300;
-}
-<<<<<<< Updated upstream
-=======
-
-@font-face {
-  font-family: 'Roboto Mono';
-  src: url(https://fonts.google.com/specimen/Roboto+Mono);
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-.splash-of-color {
-  background: radial-gradient(circle at 30% 30%, rgba(255, 165, 0, 0.5), transparent 50%),
-              radial-gradient(circle at 70% 70%, rgba(75, 0, 130, 0.5), transparent 50%);
-  mix-blend-mode: screen;
-}
-
-@keyframes wave {
-  0% {
-    transform: translateX(0) translateY(0);
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Clears the sticky header when a link jumps to an anchor. */
+    scroll-padding-top: 5.5rem;
   }
-  50% {
-    transform: translateX(5px) translateY(5px);
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
-  100% {
-    transform: translateX(0) translateY(0);
+
+  ::selection {
+    background-color: var(--edge);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--edge);
+    outline-offset: 4px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-@keyframes pulse {
-  0% {
+@layer components {
+  /* For controls inside a clipped or edge-to-edge box. */
+  .focus-inset:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 12px 24px;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-weight: 500;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* The label is drawn twice; the second copy is wiped over the first. */
+  .nav-plate {
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    background-color: #ffffff;
+    color: #18181b;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--wipe) var(--ease);
+    pointer-events: none;
+  }
+
+  a:hover > .nav-plate,
+  a:focus-visible > .nav-plate,
+  a[aria-current] > .nav-plate {
+    clip-path: inset(0);
+  }
+
+  .heading-anchor {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .heading-anchor::after {
+    content: '#' / '';
+    margin-left: 0.35em;
+    color: var(--muted);
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity var(--fast) var(--ease);
+  }
+
+  .heading-anchor:hover::after,
+  .heading-anchor:focus-visible::after {
     opacity: 1;
   }
-  50% {
-    opacity: 0.9;
+
+  @media (hover: none) {
+    .heading-anchor::after {
+      opacity: 1;
+    }
   }
-  100% {
-    opacity: 1;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .fade-in {
+    animation: fade-in var(--base) var(--ease);
+  }
+}
+
+/* react-big-calendar */
+.calendar .rbc-toolbar button {
+  border-color: var(--muted);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.calendar .rbc-toolbar button:is(:hover, :focus) {
+  background-color: var(--chalk);
+  color: var(--ink);
+}
+
+.calendar .rbc-toolbar button.rbc-active {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.calendar
+  :is(
+    .rbc-month-view,
+    .rbc-time-view,
+    .rbc-month-row,
+    .rbc-day-bg,
+    .rbc-header,
+    .rbc-time-content,
+    .rbc-time-content > * + * > *,
+    .rbc-time-header-content,
+    .rbc-timeslot-group,
+    .rbc-day-slot .rbc-time-slot,
+    .rbc-agenda-view table,
+    .rbc-agenda-view tbody > tr > td,
+    .rbc-agenda-view thead > tr > th
+  ) {
+  border-color: var(--hair);
+}
+
+.calendar :is(.rbc-off-range-bg, .rbc-today) {
+  background-color: var(--chalk);
+}
+
+.calendar .rbc-off-range {
+  color: var(--body);
+}
+
+.calendar .rbc-event {
+  border-radius: 0;
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.calendar .rbc-show-more {
+  background-color: transparent;
+  color: var(--ink);
+}
+
+@media (max-width: 639px) {
+  .calendar .rbc-toolbar {
+    flex-direction: column;
+    gap: 0.75rem;
   }
 }
