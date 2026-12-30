@@ -1,42 +1,98 @@
 export const description =
-  'This is a high-level overview of how the Cashu protocol works'
+  'How Cashu works: payments, tokens, keysets, fees and blind signatures.'
 
-# The Cashu Protocol
+# How Cashu works
 
-Cashu is an ecash protocol built for Bitcoin. It is an open protocol which means that everyone can write their own software to interact with other Cashu apps. Applications that follow the specifications will be compatible with the rest of the ecosystem.
+Cashu is an open ecash protocol for Bitcoin. A mint issues ecash, wallets hold it, and people pay each other by passing it on. Software that follows the specification works together. {{ className: 'lead' }}
+
+## How a payment works
+
+- **Mint**: you pay the mint, and it signs new ecash for you.
+- **Send**: you hand a token to someone. A token is text, so it fits in a chat message, a QR code or an HTTP header.
+- **Swap**: the receiver exchanges the token at the mint for fresh ecash. This invalidates the sender's copy and settles the payment.
+- **Melt**: you return ecash to the mint, and it pays a Lightning invoice or Bitcoin address for you.
+
+See [NUT-03](https://github.com/cashubtc/nuts/blob/main/03.md) (swap), [NUT-04](https://github.com/cashubtc/nuts/blob/main/04.md) (mint) and [NUT-05](https://github.com/cashubtc/nuts/blob/main/05.md) (melt).
+
+## Tokens
+
+A serialized token starts with `cashu` and a version letter.
+
+- `cashuB` (V4) is the current format. It is compact, and holds ecash from one mint only.
+- `cashuA` (V3) is deprecated. You may still receive one.
+
+Both are defined in [NUT-00](https://github.com/cashubtc/nuts/blob/main/00.md). The token version is unrelated to the keyset versions below.
+
+## Keysets, units and fees
+
+A keyset is a set of public keys that the mint uses for one unit, such as `sat` or `usd`, with one key for each amount. A mint can replace its keysets over time. You can still spend ecash from an inactive keyset, but the mint only issues new ecash on active ones. A keyset may have a final expiry, after which the mint no longer has to honour its ecash.
+
+Your ecash is made up of proofs: signed pieces, each with its own amount. A mint may charge an input fee for each proof you spend, set by `input_fee_ppk` in thousandths of a unit. The total is rounded up, so three proofs at 100 ppk cost 1 sat. See [NUT-02](https://github.com/cashubtc/nuts/blob/main/02.md).
+
+## Payment methods
+
+Each mint decides which methods it supports.
+
+| Method | What it means for you |
+| --- | --- |
+| [`bolt11`](https://github.com/cashubtc/nuts/blob/main/23.md) | A Lightning invoice, paid once |
+| [`bolt12`](https://github.com/cashubtc/nuts/blob/main/25.md) | A Lightning offer, which can be paid more than once |
+| [<code className="whitespace-nowrap">onchain</code>](https://github.com/cashubtc/nuts/blob/main/30.md) | A Bitcoin address. The mint can set how many confirmations a deposit needs. When you withdraw, your wallet chooses from the fee options the mint offers |
+
+<Warning title="On-chain deposits can have a minimum">
+  The mint does not credit a deposit below its minimum, and you cannot recover it through the protocol. Several small deposits are not added together.
+</Warning>
+
+## Blind signatures
+
+Your wallet picks a secret and blinds it. The mint signs the blinded value without seeing the secret. Your wallet removes the blinding and keeps a valid signature. When the secret is later spent, the mint can check its signature but cannot match it to the signing request.
+
+There are two schemes. The keyset ID tells you which one applies.
+
+| Keyset ID starts with | Scheme | Status |
+| --- | --- | --- |
+| `02` (V3 keysets) | BLS signatures on BLS12-381 | Current specification, adopted in December 2026. Mint and wallet support is still being released |
+| `00` or `01` | BDHKE on secp256k1 | [Legacy specification](https://github.com/cashubtc/nuts/blob/main/legacy/README.md), used by the mint software released so far |
+
+In both, the sender is `Alice`, the receiver is `Carol` and the mint is `Bob`.
+
+| Symbol | Meaning |
+| --- | --- |
+| `K` | The mint's public key for one amount |
+| `x` | The secret |
+| `Y` | The secret mapped to a curve point |
+| `r` | The random blinding factor |
+| `B_` | The blinded message |
+| `C_` | The blind signature |
+| `C` | The unblinded signature |
+
+### V3 keysets: BLS12-381
+
+- `Bob` publishes `K = a·g2`, where `a` is the private key for one amount and `g2` is a fixed generator point.
+- `Alice` computes `Y = hash_to_curve_G1(x)` and sends `B_ = r·Y`. (**blinding**)
+- `Bob` returns `C_ = a·B_`. (**signing**)
+- `Alice` computes `C = r⁻¹·C_ = a·Y`. (**unblinding**)
+- Anyone with `K` can check that `e(C, g2) == e(Y, K)`, where `e` is a pairing. (**verification**)
+- `Carol` sends `(x, C)` to `Bob` in a signed request. `Bob` accepts it if the signature checks pass and `x` has not been spent. He then records `x` as spent.
+
+Here `x` is a public key, so spending also needs a signature from its private key. See [NUT-00](https://github.com/cashubtc/nuts/blob/main/00.md).
+
+### Pre-V3 keysets: BDHKE {{ id: 'bdhke' }}
+
+BDHKE stands for Blind Diffie-Hellman Key Exchange. It is based on [David Wagner's variant](https://cypherpunks.venona.com/date/1996/03/msg01848.html) of Chaumian blinding. `G` is the generator point of the secp256k1 curve.
+
+- `Bob` publishes `K = kG`, where `k` is the private key for one amount.
+- `Alice` computes `Y = hash_to_curve(x)` and sends `B_ = Y + rG`. (**blinding**)
+- `Bob` returns `C_ = kB_`. (**signing**)
+- `Alice` computes `C = C_ - rK = kY + krG - krG = kY`. (**unblinding**)
+- `Carol` sends `(x, C)` to `Bob`. He checks that `k*hash_to_curve(x) == C` and that `x` has not been spent, then records `x` as spent. (**verification**)
+
+`hash_to_curve` computes `SHA256(SHA256("Secp256k1_HashToCurve_Cashu_" || x) || counter)`, where `counter` is a little-endian `uint32` that starts at 0. It increases the counter until the result, with the prefix byte `02`, is a valid public key. See [legacy NUT-00](https://github.com/cashubtc/nuts/blob/main/legacy/00.md).
+
+Only the mint can run this check. If the mint also provides [DLEQ proofs](https://github.com/cashubtc/nuts/blob/main/legacy/12.md), a wallet can verify the signature without contacting it.
+
+In both schemes, a valid signature does not show that a token is unspent. Only the mint knows that.
 
 ## NUTs
 
-Cashu NUTs (Notation, Usage, and Terminology) specify the Cashu protocol and can be found [here](https://github.com/cashubtc/nuts).
-
-
-## BDHKE
-
-The Blind Diffie-Hellmann Key Exchange (BDHKE) is the basic cryptographic scheme used in the Cashu protocol to sign and redeem ecash tokens. There are three actors in this model:
-
-- Sending user: `Alice`
-- Receiving user: `Carol`
-- Mint: `Bob`
-
-### Bob (mint)
-
-- `k` private key of mint (one for each amount)
-- `K` public key of mint
-- `Q` promise (blinded signature)
-
-### Alice (user)
-
-- `x` random string (secret message), corresponds to point `Y` on curve
-- `r` private key (blinding factor)
-- `T` blinded message
-- `Z` proof (unblinded signature)
-
-### Blind Diffie-Hellmann key exchange (BDHKE)
-
-- Mint `Bob` publishes public key `K = kG`
-- `Alice` picks secret `x` and computes `Y = hash_to_curve(x)`
-- `Alice` sends to `Bob`: `B_ = Y + rG` with `r` being a random blindind factor (**blinding**)
-- `Bob` sends back to `Alice` blinded key: `C_ = kB_` (these two steps are the DH key exchange) (**signing**)
-- `Alice` can calculate the unblinded key as `C_ - rK = kY + krG - krG = kY = C` (**unblinding**)
-- Alice can take the pair `(x, C)` as a token and can send it to `Carol`.
-- `Carol` can send `(x, C)` to `Bob` who then checks that `k*hash_to_curve(x) == C` (**verification**), and if so treats it as a valid spend of a token, adding `x` to the list of spent secrets.
+The protocol is specified in documents called NUTs (Notation, Usage, and Terminology). [The NUTs page](/nuts) lists each one with a short description.
