@@ -4,7 +4,6 @@ import { useRouter } from 'next/router'
 import { GitHubIcon } from '@/components/icons/SocialIcons'
 import { Logo } from '@/components/Logo'
 import { MobileMenu, MobileMenuButton } from '@/components/MobileMenu'
-import { ModeToggle } from '@/components/ModeToggle'
 import { Search } from '@/components/Search'
 import { siteLinks } from '@/lib/navigation'
 
@@ -56,7 +55,6 @@ export function Header() {
           >
             <GitHubIcon className="h-[18px] w-[18px]" />
           </a>
-          <ModeToggle />
           <MobileMenuButton />
         </div>
       </div>

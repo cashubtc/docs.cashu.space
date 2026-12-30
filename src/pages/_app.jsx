@@ -8,7 +8,6 @@ import { useMobileMenuStore } from '@/components/MobileMenu'
 import { mono, sans } from '@/fonts'
 
 import '@/styles/tailwind.css'
-import '@/styles/dark.css'
 
 const SITE_URL = 'https://docs.cashu.space'
 const SITE_NAME = 'Cashu Docs'
