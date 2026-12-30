@@ -33,31 +33,68 @@ function rehypeShiki() {
 
         node.properties.code = textNode.value
 
-        if (node.properties.language) {
-          let tokens = highlighter.codeToThemedTokens(
-            textNode.value,
-            node.properties.language
-          )
+        // Also run without a language, because this is what escapes the code.
+        let tokens = highlighter.codeToThemedTokens(
+          textNode.value,
+          node.properties.language ?? 'text'
+        )
 
-          textNode.value = shiki.renderToHtml(tokens, {
-            elements: {
-              pre: ({ children }) => children,
-              code: ({ children }) => children,
-              line: ({ children }) => `<span>${children}</span>`,
-            },
-          })
-        }
+        textNode.value = shiki.renderToHtml(tokens, {
+          elements: {
+            pre: ({ children }) => children,
+            code: ({ children }) => children,
+            line: ({ children }) => `<span>${children}</span>`,
+          },
+        })
       }
     })
   }
 }
 
+// Ids for h2 headings and directory entries come first, then h3 headings, so
+// that adding an h3 never changes an id that is already linked to.
 function rehypeSlugify() {
   return (tree) => {
     let slugify = slugifyWithCounter()
+    let used = new Set()
+
     visit(tree, 'element', (node) => {
+      if (/^h[23]$/.test(node.tagName) && node.properties.id) {
+        used.add(node.properties.id)
+      }
+    })
+
+    function uniqueSlug(text) {
+      let id = slugify(text)
+      while (used.has(id)) {
+        id = slugify(text)
+      }
+      used.add(id)
+      return id
+    }
+
+    visit(tree, (node) => {
       if (node.tagName === 'h2' && !node.properties.id) {
         node.properties.id = slugify(toString(node))
+        used.add(node.properties.id)
+      }
+
+      if (node.type === 'mdxJsxFlowElement' && node.name === 'Entry') {
+        let get = (name) => node.attributes.find((attr) => attr.name === name)
+        let name = get('name')?.value
+        if (typeof name === 'string' && !get('id')) {
+          node.attributes.push({
+            type: 'mdxJsxAttribute',
+            name: 'id',
+            value: uniqueSlug(name),
+          })
+        }
+      }
+    })
+
+    visit(tree, 'element', (node) => {
+      if (node.tagName === 'h3' && !node.properties.id) {
+        node.properties.id = uniqueSlug(toString(node))
       }
     })
   }
